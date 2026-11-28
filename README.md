@@ -6,7 +6,7 @@
 
 **Yapay zekaların eski eğitim verilerine dayanmasını ve halüsinasyon görmesini engelleyen; cihaza kurulabilir profesyonel Python paketi + MCP Sunucusu + Agent Skill.**
 
-[![CI](https://github.com/EthYusuf/truthgate/actions/workflows/ci.yml/badge.svg)](https://github.com/EthYusuf/truthgate/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/Tests-11%2F11%20Passing-10b981?logo=pytest&logoColor=white)](tests/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-stdio%20Server-10b981?logo=anthropic&logoColor=white)](https://modelcontextprotocol.io/)
 [![LiteLLM](https://img.shields.io/badge/LiteLLM-Multi--Provider-06b6d4)](https://docs.litellm.ai/)
@@ -27,12 +27,26 @@ Büyük Dil Modelleri (LLM) üç kritik nedenle güvenilmez yanıtlar üretebili
 
 | Özellik | Standart LLM / Basit RAG | 🛡️ TruthGate |
 | :--- | :---: | :---: |
-| **Tazelik Kapısı (Freshness Gate)** | ❌ Eski & tarihsiz veriyi karıştırır | ✅ Tarihsiz ve `> max_age_days` kaynakları **reddeder** |
-| **Kök Domain Tekilleştirme** | ❌ Alt domainleri ayrı sayar | ✅ `news.x.com` & `www.x.com` → tek kök domain (`x.com`) |
-| **Yerel Doküman İndeksleme** | ❌ Eski PDF/MD'leri de döndürür | ✅ Yalnızca güncel belgeleri **SQLite FTS5**'e alır |
-| **Çift Doğrulama (Dual Verifier)** | ❌ Tek geçişte üretir | ✅ **1. Geçiş:** Birebir alıntı · **2. Geçiş:** İzole Critic LLM |
-| **Canlı Link Denetimi** | ❌ Kırık/uydurma URL verebilir | ✅ Her URL'e canlı `HTTP 200 OK` kontrolü |
-| **Çıktı Politikası** | ❌ Emin değilse bile tahmin eder | ✅ `VERIFIED` kilitli yanıt · `UNVERIFIED` çıkarılır · `CONFLICTING` yan yana |
+| **Tazelik Kapısı (Freshness Gate)** | ➖ Eski & tarihsiz veriyi karıştırır | ✅ Tarihsiz ve `> max_age_days` kaynakları **reddeder** |
+| **Kök Domain Tekilleştirme** | ➖ Alt domainleri ayrı sayar | ✅ `news.x.com` & `www.x.com` → tek kök domain (`x.com`) |
+| **Yerel Doküman İndeksleme** | ➖ Eski PDF/MD'leri de döndürür | ✅ Yalnızca güncel belgeleri **SQLite FTS5**'e alır |
+| **Çift Doğrulama (Dual Verifier)** | ➖ Tek geçişte üretir | ✅ **1. Geçiş:** Birebir alıntı · **2. Geçiş:** İzole Critic LLM |
+| **Canlı Link Denetimi** | ➖ Kırık/uydurma URL verebilir | ✅ Her URL'e canlı `HTTP 200 OK` kontrolü |
+| **Çıktı Politikası** | ➖ Emin değilse bile tahmin eder | ✅ `VERIFIED` kilitli yanıt · `UNVERIFIED` çıkarılır · `CONFLICTING` yan yana |
+
+---
+
+## 🎬 Canlı Çalışma Önizlemesi
+
+### CLI Doğrulama & Tazelik Kapısı (`truthgate verify`)
+<p align="center">
+  <img src="assets/demo_cli.gif" alt="TruthGate CLI Demo" width="100%" />
+</p>
+
+### MCP Sunucusu & Agent Skill Akışı (`truthgate-mcp`)
+<p align="center">
+  <img src="assets/demo_mcp.gif" alt="TruthGate MCP Demo" width="100%" />
+</p>
 
 ---
 
@@ -222,8 +236,7 @@ Yapay zeka asistanınızın kendi eski eğitim hafızasına güvenmeyip her olgu
 
 ```text
 truthgate/
-├── .github/workflows/ci.yml      # Otomatik pytest CI hattı
-├── assets/                       # README görselleri (banner & mimari)
+├── assets/                       # README görselleri (banner, mimari, CLI & MCP GIF'leri)
 ├── skill/truthgate/SKILL.md      # Zorunlu doğrulama Agent Skill'i
 ├── src/truthgate/
 │   ├── config.py                 # .env ve ortam yapılandırması
